@@ -1,6 +1,6 @@
 import requests 
 from ..config import config 
-from typing import Optional
+from typing import Optional, Dict
 
 class ApiService:
 
@@ -34,12 +34,15 @@ class ApiService:
 
         return result
     
-    def is_valid_group(self, group: str) -> bool:
+    def valid_group_name(self, group: str) :
 
         res = requests.get(
             url=f"{self.url}/{self.group_url.format(group=group)}"    
         )
 
-        result = res.json()
+        result: Dict[str, str] | None = res.json()
 
-        return result is not None
+        if not result:
+            return None
+
+        return result.get("group_name")

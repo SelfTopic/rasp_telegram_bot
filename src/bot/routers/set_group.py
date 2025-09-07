@@ -22,25 +22,25 @@ async def set_group_handle(
     
     group = command.args.split()[0]
     
-    is_valid_group = api_service.is_valid_group(group)
+    valid_group_name = api_service.valid_group_name(group)
 
-    if not is_valid_group:
+    if not valid_group_name:
         await message.answer(f"Извините, но я не нашел группу {group} на сайте ВСГУТУ. Пожалуйста, проверьте правильность написания вашей группы. ")
         return None 
     
     if not chat:
         chat = await chat_service.upsert(
             telegram_id=message.chat.id, 
-            group_name=group 
+            group_name=valid_group_name 
         )
 
-        await message.answer(f"Этот чат успешно настроен на мониторинг расписания группы {group}. Пожалуйста, используйте команды /tod или /tom, чтобы проверить работоспособность бота.")
+        await message.answer(f"Этот чат успешно настроен на мониторинг расписания группы {valid_group_name}. Пожалуйста, используйте команды /tod или /tom, чтобы проверить работоспособность бота.")
 
         return None 
     
     await chat_service.set_group(
         telegram_id=message.chat.id, 
-        group_name=group 
+        group_name=valid_group_name 
     )
 
-    await message.answer(f"Этот чат успешно настроен на мониторинг расписания группы {group}. Пожалуйста, используйте команды /tod или /tom, чтобы проверить работоспособность бота.")
+    await message.answer(f"Этот чат успешно настроен на мониторинг расписания группы {valid_group_name}. Пожалуйста, используйте команды /tod или /tom, чтобы проверить работоспособность бота.")
