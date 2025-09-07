@@ -1,0 +1,10 @@
+services:
+  telegram-bot:
+    build: .
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+    env_file:
+      - .env
+    container_name: rasp-telegram-bot
